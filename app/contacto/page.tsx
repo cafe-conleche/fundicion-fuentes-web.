@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactFacts } from "@/components/contact-facts";
-import { MediaSlot } from "@/components/media-slot";
 import { QuoteForm } from "@/components/quote-form";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsappLink } from "@/components/whatsapp-link";
@@ -12,10 +12,13 @@ export const metadata: Metadata = {
 };
 
 const mapSrc =
-  "https://maps.google.com/maps?q=Masaya%2C%20Nicaragua&z=13&hl=es&output=embed";
+  "https://maps.google.com/maps?q=Fundicion+Fuentes+Masaya&z=16&hl=es&output=embed";
 
 const mapExternalHref =
-  "https://maps.google.com/?q=Masaya%2C%20Nicaragua";
+  "https://maps.google.com/?q=Fundicion+Fuentes+Masaya";
+
+const wazeHref =
+  "https://waze.com/ul?q=Fundicion+Fuentes+Masaya&navigate=yes";
 
 const quoteTips = [
   "Indique si cuenta con muestra física, plano o medidas aproximadas.",
@@ -70,30 +73,45 @@ export default function ContactoPage() {
               Dónde está el taller
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-steel">
-              La fotografía de fachada se publicará cuando el taller la entregue.
-              El mapa ubica {site.location}; la dirección exacta se confirmará
-              próximamente.
+              El mapa ubica {site.location}. Nuestra dirección exacta es Km 30.8
+              Masaya-Granada, Masaya.
             </p>
 
-            <MediaSlot
-              variant="banner"
-              label="Fachada del taller, vista desde la calle"
-              className="mt-6 rounded-2xl border border-mist shadow-sm"
-            />
+            <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl border border-mist bg-navy-deep shadow-sm">
+              <Image
+                src="/images/FOTOempresa.jpeg"
+                alt="Fachada del taller de Fundición Fuentes"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+                priority
+              />
+            </div>
 
             <figure className="mt-6 overflow-hidden rounded-2xl border border-mist bg-white shadow-sm">
-              <div className="flex items-center justify-between border-b border-mist px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mist px-4 py-3">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
-                  Mapa de referencia · {site.location}
+                  Mapa · {site.location}
                 </span>
-                <a
-                  href={mapExternalHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-blue hover:text-navy"
-                >
-                  Abrir en Google Maps →
-                </a>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={wazeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-blue hover:text-navy"
+                  >
+                    Abrir en Waze
+                  </a>
+                  <span className="text-mist" aria-hidden="true">|</span>
+                  <a
+                    href={mapExternalHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-blue hover:text-navy"
+                  >
+                    Google Maps →
+                  </a>
+                </div>
               </div>
               <iframe
                 title={`Mapa de ${site.location}`}
@@ -103,7 +121,7 @@ export default function ContactoPage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <figcaption className="border-t border-mist bg-paper px-4 py-3 text-xs text-steel">
-                {site.location}. Dirección exacta: pendiente de confirmación.
+                {site.location}. Dirección: Km 30.8 Masaya-Granada, Masaya.
               </figcaption>
             </figure>
           </div>

@@ -5,48 +5,48 @@ import { useState } from "react";
 
 const chapters = [
   {
-    id: "origen",
+    id: "comienzo",
     step: "01",
-    label: "El origen",
-    era: "Inicio del taller · Año por confirmar",
-    title: "Un taller nacido del oficio en Masaya",
-    text: "Fundición Fuentes surge en Masaya alrededor del trabajo directo con el horno, la arena de moldeo y el metal fundido. La fecha exacta de fundación y los nombres de quienes iniciaron la casa se integrarán aquí cuando el taller los valide.",
+    label: "El comienzo",
+    era: "Los primeros años",
+    title: "El inicio del taller",
+    text: "El taller está en Masaya. Aquí empieza cada pieza: el espacio, el horno y el metal por fundir. Los primeros años de trabajo, fundiendo metal con esfuerzo y dedicación.",
     highlight: "Oficio artesanal e industrial transmitido desde el piso del taller.",
     image: "/images/InicioTaller.jpg",
-    alt: "Interior del taller de Fundición Fuentes en Masaya.",
+    alt: "Fundadores del taller con una pieza fundida.",
   },
   {
-    id: "consolidacion",
+    id: "fundicion",
     step: "02",
-    label: "Consolidación",
-    era: "Años de trabajo continuo",
-    title: "La palabra dada en cada colada",
-    text: "Con el paso de los años, el taller se ganó la confianza de clientes locales e industriales cumpliendo con lo acordado: revisar cada requerimiento con honradez, explicar lo que sí se puede fundir y entregar piezas funcionales.",
+    label: "La fundición",
+    era: "El oficio",
+    title: "Un oficio que se sostiene",
+    text: "La historia del taller es fundir metal y entregar la pieza a quien la necesita. Ese gesto es la base de nuestra casa, cumpliendo con honradez en cada colada.",
     highlight: "Trayectoria construida trabajo a trabajo, sin promesas que no se puedan sostener.",
-    image: "/images/Fundicion.jpeg",
-    alt: "Cajas de moldeo con metal recién vertido en el taller.",
+    image: "/images/InicioTaller3.jpg",
+    alt: "Colada en el taller de Fundición Fuentes.",
   },
   {
-    id: "maquinado",
+    id: "evolucion",
     step: "03",
-    label: "Maquinado",
-    era: "Evolución técnica",
-    title: "Del molde al torno en el mismo lugar",
-    text: "La incorporación de maquinaria de torno permitió complementar la fundición con acabados y ajustes mecánicos en el propio taller, reduciendo traslados y cuidando la precisión final de las piezas.",
+    label: "La evolución",
+    era: "El paso de los años",
+    title: "El trabajo se queda en el taller",
+    text: "Con el tiempo el torno acompaña a la pieza fundida. Creciendo junto a nuestros clientes, perfeccionando el oficio y ampliando las capacidades del taller.",
     highlight: "Fundición y maquinado integrados bajo un mismo techo.",
     image: "/images/PinachoMaquina.jpeg",
-    alt: "Torno Pinacho instalado en el taller de Fundición Fuentes.",
+    alt: "Torno del taller de Fundición Fuentes.",
   },
   {
-    id: "hoy",
+    id: "presente",
     step: "04",
-    label: "Hoy y futuro",
-    era: "Presente del taller",
-    title: "El equipo actual y nuevas herramientas",
-    text: "Hoy el taller combina la experiencia de su equipo en Masaya con nuevas capacidades como la impresión 3D para prototipos y modelos base, manteniendo el trato directo y honesto de siempre.",
+    label: "El presente",
+    era: "Hoy y futuro",
+    title: "Quienes siguen el metal",
+    text: "Un equipo consolidado, con la misma pasión por el metal y el trabajo bien hecho, incorporando nuevas herramientas como la impresión 3D para prototipos y moldes.",
     highlight: "Experiencia acumulada abierta a nuevas tecnologías de apoyo.",
-    image: "/images/EmpleadosTodos2.jpeg",
-    alt: "Equipo de trabajo de Fundición Fuentes reunido en el taller.",
+    image: "/images/FOTO_ACTUAL.jpg",
+    alt: "Equipo actual del taller de Fundición Fuentes.",
   },
 ] as const;
 
@@ -130,7 +130,7 @@ export function HistoryTimeline() {
                       {item.step}
                     </span>
                     <span className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-steel">
-                      {item.era.split("·")[0].trim()}
+                      {item.era}
                     </span>
                   </div>
                   <p
@@ -155,7 +155,7 @@ export function HistoryTimeline() {
           className="history-panel mt-6 overflow-hidden rounded-2xl border border-mist bg-white shadow-md"
         >
           <div className="grid lg:grid-cols-12">
-            <div className="relative aspect-[16/10] overflow-hidden bg-navy-deep lg:col-span-7 lg:aspect-auto lg:min-h-[24rem]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep lg:col-span-7 lg:aspect-auto lg:min-h-[24rem]">
               <Image
                 src={chapter.image}
                 alt={chapter.alt}

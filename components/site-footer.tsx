@@ -72,19 +72,26 @@ export function SiteFooter() {
             Información del taller
           </p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {facts.map((fact) => (
-              <li
-                key={fact.id}
-                className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
-              >
-                <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-blue-light/80">
-                  {fact.label}
-                </span>
-                <span className="mt-1 block text-sm font-medium text-white/95">
-                  {fact.value}
-                </span>
-              </li>
-            ))}
+            {facts.map((fact) => {
+              const displayValue =
+                fact.id === "horario"
+                  ? "Lun-Vie: 8:00 AM - 5:00 PM\nSáb: 8:00 AM - 2:00 PM"
+                  : fact.value;
+
+              return (
+                <li
+                  key={fact.id}
+                  className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
+                >
+                  <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-blue-light/80">
+                    {fact.label}
+                  </span>
+                  <span className="mt-1 block whitespace-pre-line text-sm font-medium text-white/95">
+                    {displayValue}
+                  </span>
+                </li>
+              );
+            })}
             <li className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
               <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-blue-light/80">
                 Cotizaciones

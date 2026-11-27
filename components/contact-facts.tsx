@@ -18,6 +18,11 @@ export function ContactFacts({
 }
 
 function Fact({ fact, onDark }: { fact: ContactFact; onDark: boolean }) {
+  let displayValue = fact.value;
+  if (onDark && fact.id === "horario") {
+    displayValue = "Lun-Vie: 8:00 AM - 5:00 PM\nSáb: 8:00 AM - 2:00 PM";
+  }
+
   return (
     <div
       className={`min-w-0 rounded-2xl border p-5 transition-all ${
@@ -49,17 +54,17 @@ function Fact({ fact, onDark }: { fact: ContactFact; onDark: boolean }) {
         </span>
       </div>
       <dd
-        className={`mt-3 font-display font-bold leading-tight ${
+        className={`mt-3 font-display font-bold leading-snug whitespace-pre-line ${
           fact.emphasis
             ? onDark
-              ? "text-3xl text-white"
-              : "text-3xl text-navy"
+              ? "text-2xl text-white sm:text-3xl"
+              : "text-2xl text-navy sm:text-3xl"
             : onDark
-              ? "text-2xl text-white"
-              : "text-2xl text-navy"
+              ? "text-xl text-white"
+              : "text-lg text-navy sm:text-xl"
         }`}
       >
-        {fact.value}
+        {displayValue}
       </dd>
     </div>
   );

@@ -142,6 +142,7 @@ export default function Home() {
                 name={service.name}
                 description={service.description}
                 whatsappMessage={serviceWhatsappMessage(service.name)}
+                imageSrc={"imageSrc" in service ? service.imageSrc : undefined}
                 reverse={index % 2 === 1}
               />
             ))}
