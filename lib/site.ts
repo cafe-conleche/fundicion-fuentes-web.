@@ -8,6 +8,26 @@ export const site = {
   demo: true,
 } as const;
 
+/**
+ * Origen público del sitio. Se define con NEXT_PUBLIC_SITE_URL cuando haya dominio.
+ * Sin esa variable, sitemap, robots y metadata usan el origen local.
+ */
+export function siteOrigin(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!configured) return "http://localhost:3000";
+
+  try {
+    const url = new URL(configured);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return "http://localhost:3000";
+    }
+    const path = url.pathname.replace(/\/$/, "");
+    return `${url.origin}${path}`;
+  } catch {
+    return "http://localhost:3000";
+  }
+}
+
 /** Vacío hasta que el taller confirme el número oficial. */
 export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
 
@@ -194,6 +214,12 @@ export const services = [
     name: "Mantenimiento",
     description:
       "Apoyo de mantenimiento asociado a piezas y trabajos del taller. Condiciones por confirmar con Fundición Fuentes.",
+  },
+  {
+    slug: "impresion-3d",
+    name: "Impresión 3D",
+    description:
+      "Nuevo servicio del taller para prototipos, modelos base y piezas en impresión 3D. Materiales y alcances se confirman al cotizar.",
   },
 ] as const;
 

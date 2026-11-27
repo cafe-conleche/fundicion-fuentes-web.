@@ -1,145 +1,190 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { HistoryTimeline } from "@/components/history-timeline";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { WhatsappLink } from "@/components/whatsapp-link";
 import { WorkshopFilm } from "@/components/workshop-film";
-// CAMBIO 1: Importamos el nuevo video
-import { services, site, nosotrosVideoSrc } from "@/lib/site";
+import { generalWhatsappMessage, nosotrosVideoSrc, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Nosotros",
-  description: `Presentación institucional de ${site.name}, taller de fundición en ${site.location}.`,
+  description: `Historia, valores y equipo de ${site.name}, taller de fundición en ${site.location}.`,
 };
 
-const steps = [
+const values = [
   {
-    title: "Mire el tipo de pieza",
-    text: "El catálogo agrupa el trabajo por categoría. Cada ficha abre una consulta, sin precios publicados.",
-    href: "/productos",
-    action: "Abrir el catálogo",
+    number: "01",
+    title: "Honradez en cada trato",
+    text: "Evaluamos cada pieza con transparencia: si un trabajo requiere condiciones especiales o no es viable, se lo decimos con claridad desde el primer contacto.",
   },
   {
-    title: "Cuente qué necesita",
-    text: "En contacto deja su nombre, teléfono, correo y el trabajo. El formulario abre el mensaje en su correo.",
-    href: "/contacto#cotizacion",
-    action: "Ir al formulario",
+    number: "02",
+    title: "Oficio con experiencia",
+    text: "El conocimiento del moldeo, la colada y el ajuste en torno se ha construido en el piso del taller en Masaya, atendiendo piezas para trabajo real.",
   },
   {
-    title: "El taller responde",
-    text: "La conversación sigue en WhatsApp. El sitio no registra la cotización ni confirma plazos.",
-    href: "/contacto",
-    action: "Ver datos de contacto",
+    number: "03",
+    title: "Trato directo sin intermediarios",
+    text: "Quien atiende su consulta conoce el taller y el proceso. La comunicación es directa por WhatsApp o en nuestras instalaciones.",
   },
-];
+] as const;
+
+const workshopSpaces = [
+  {
+    title: "El equipo humano",
+    caption: "Personal del taller en Masaya junto a las cajas de moldeo.",
+    image: "/images/EmpleadosTodos2.jpeg",
+    alt: "Equipo completo de Fundición Fuentes en el taller.",
+  },
+  {
+    title: "Área de fundición y moldeo",
+    caption: "Espacio operativo donde se preparan moldes y se realiza la colada.",
+    image: "/images/InicioTaller.jpg",
+    alt: "Área de trabajo y moldeo en Fundición Fuentes.",
+  },
+  {
+    title: "Maquinaria de apoyo",
+    caption: "Torno industrial para rectificado y ajuste cuando la pieza lo requiere.",
+    image: "/images/PinachoMaquina.jpeg",
+    alt: "Torno Pinacho en el taller de Fundición Fuentes.",
+  },
+] as const;
 
 export default function NosotrosPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-deep text-white">
-        <p
-          className="pointer-events-none absolute -bottom-6 right-0 select-none font-display text-[28vw] font-bold leading-none text-white/[0.05] sm:text-[12rem]"
-          aria-hidden="true"
-        >
-          Masaya
-        </p>
-        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:max-w-7xl lg:grid-cols-12 lg:items-start lg:gap-x-10">
-          <div className="min-w-0 lg:col-span-5 lg:pt-4 lg:pr-4">
-            <p className="eyebrow text-blue-light">Nosotros</p>
-            <h1 className="mt-4 font-display text-5xl font-bold leading-[0.92] sm:text-6xl">
+      {/* Presentación + Video mejorado */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-navy-deep text-white">
+        <div className="steel-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="min-w-0 lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-light">
+              {site.location}
+            </span>
+            <h1 className="mt-4 font-display text-5xl font-bold leading-[0.95] sm:text-6xl">
               {site.name}
             </h1>
             <p className="mt-5 max-w-md text-lg leading-8 text-blue-light">
-              Taller de fundición en {site.location}. Piezas y servicios para
-              trabajo industrial, con un interlocutor local.
+              Un taller de fundición construido con trabajo constante, palabra
+              cumplida y trato directo con cada cliente.
             </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#historia-titulo"
+                className="btn bg-white text-navy hover:bg-blue-light"
+              >
+                Recorrer la historia ↓
+              </a>
+              <WhatsappLink message={generalWhatsappMessage} variant="green">
+                Hablar con el taller
+              </WhatsappLink>
+            </div>
           </div>
-          <WorkshopFilm
-            src={nosotrosVideoSrc} // CAMBIO 2: Usamos el video de elaboración
-            label="Video institucional: instalaciones, equipo o una colada"
-            className="min-w-0 lg:col-span-6 lg:col-start-7 [&_figcaption]:text-blue-light/80"
-          />
+
+          <div className="relative min-w-0 lg:col-span-7">
+            <div
+              className="pointer-events-none absolute -inset-4 rounded-3xl bg-blue/20 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-darker shadow-2xl">
+              <WorkshopFilm
+                src={nosotrosVideoSrc}
+                label="Trabajo real en el taller: elaboración y proceso de pieza en Fundición Fuentes"
+                hideCaption
+                className="[&>div]:rounded-none [&>div]:shadow-none [&>div]:ring-0"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-navy-darker/95 px-4 py-3 text-xs text-blue-light">
+                <span className="inline-flex items-center gap-2 font-semibold text-white">
+                  <span className="h-2 w-2 rounded-full bg-ember" aria-hidden="true" />
+                  Proceso en el taller
+                </span>
+                <span>Elaboración de pieza · {site.location}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      {/* Línea de tiempo interactiva */}
       <HistoryTimeline />
 
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-        <section className="grid gap-6 border-b border-mist pb-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="font-display text-sm font-bold tracking-[0.18em] text-blue">01</p>
-            <h2 className="mt-2 font-display text-4xl font-semibold text-navy">El oficio</h2>
-          </div>
-          <div className="max-w-2xl lg:col-span-8">
-            <p className="text-lg leading-8 text-ink">
-              El taller funde metal, prepara moldes y entrega piezas para planta,
-              metalmecánica, uso urbano y trabajos a medida.
-            </p>
+      {/* Principios del taller: Honradez y Experiencia */}
+      <section className="bg-white py-12 sm:py-16">
+        <ScrollReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Nuestra forma de trabajar</p>
+            <h2 className="mt-3 font-display text-4xl font-bold text-navy sm:text-5xl">
+              Honradez y experiencia en cada pieza
+            </h2>
             <p className="mt-4 text-base leading-7 text-steel">
-              Esta página presenta la empresa. La historia, las fotos del equipo y
-              los años de trayectoria se publicarán cuando el taller los entregue.
-              Hasta entonces no se afirman capacidades, aleaciones ni certificaciones.
+              Más allá de la técnica, quienes confían en el taller buscan un
+              interlocutor serio que responda por su trabajo.
             </p>
           </div>
-        </section>
 
-        <section className="border-b border-mist py-12">
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <p className="font-display text-sm font-bold tracking-[0.18em] text-blue">02</p>
-              <h2 className="mt-2 font-display text-4xl font-semibold text-navy">
-                Cómo encargar un trabajo
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {values.map((item) => (
+              <article
+                key={item.number}
+                className="rounded-2xl border border-mist bg-paper p-6 transition-all hover:border-blue-light hover:shadow-md"
+              >
+                <span className="font-display text-3xl font-bold text-ember">
+                  {item.number}
+                </span>
+                <h3 className="mt-3 font-display text-2xl font-semibold text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-steel">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </ScrollReveal>
+      </section>
+
+      {/* El equipo y el espacio */}
+      <section className="border-t border-mist/80 bg-paper py-12 sm:py-16">
+        <ScrollReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow">El taller por dentro</p>
+              <h2 className="mt-3 font-display text-4xl font-bold text-navy sm:text-5xl">
+                Equipo y espacio de trabajo
               </h2>
             </div>
-            <ol className="grid gap-4 lg:col-span-8 lg:grid-cols-3">
-              {steps.map((step, index) => (
-                <li key={step.title} className="flex flex-col rounded-2xl bg-paper p-5">
-                  <span className="font-display text-3xl font-bold text-navy">{index + 1}</span>
-                  <h3 className="mt-3 font-display text-xl text-navy">{step.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-steel">{step.text}</p>
-                  <Link
-                    href={step.href}
-                    className="mt-4 text-sm font-semibold text-blue hover:text-navy"
-                  >
-                    {step.action}
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <Link href="/contacto" className="btn btn-outline w-fit">
+              Ver ubicación y contacto
+            </Link>
           </div>
-        </section>
 
-        <section className="pt-12">
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <p className="font-display text-sm font-bold tracking-[0.18em] text-blue">03</p>
-              <h2 className="mt-2 font-display text-4xl font-semibold text-navy">
-                Lo que puede pedir
-              </h2>
-            </div>
-            <ul className="divide-y divide-mist border-y border-mist lg:col-span-8">
-              {services.map((service, index) => (
-                <li key={service.slug}>
-                  <Link
-                    href="/servicios"
-                    className="group grid gap-1 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4"
-                  >
-                    <span className="font-display text-xl font-bold text-blue">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>
-                      <span className="font-display text-2xl text-navy group-hover:text-blue">
-                        {service.name}
-                      </span>
-                      <span className="mt-1 block text-sm leading-6 text-steel">
-                        {service.description}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {workshopSpaces.map((space) => (
+              <figure
+                key={space.title}
+                className="overflow-hidden rounded-2xl border border-mist bg-white shadow-sm"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-navy-deep">
+                  <Image
+                    src={space.image}
+                    alt={space.alt}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <h3 className="font-display text-xl font-semibold text-navy">
+                    {space.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-steel">
+                    {space.caption}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </section>
-      </div>
+        </ScrollReveal>
+      </section>
     </>
   );
 }

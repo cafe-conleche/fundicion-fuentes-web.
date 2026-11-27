@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Barlow_Semi_Condensed, Inter, Source_Sans_3 } from "next/font/google";
+import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import { DemoBanner } from "@/components/demo-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappFab } from "@/components/whatsapp-fab";
-import { site } from "@/lib/site";
+import { site, siteOrigin, whatsappNumber } from "@/lib/site";
 import "./globals.css";
 
 const display = Barlow_Semi_Condensed({
@@ -13,40 +13,71 @@ const display = Barlow_Semi_Condensed({
   weight: ["500", "600", "700"],
 });
 
-const body = Source_Sans_3({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-});
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin()),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: `${site.name} · ${site.location}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   openGraph: {
-    title: site.name,
+    title: `${site.name} · ${site.location}`,
     description: site.description,
+    url: "/",
+    siteName: site.name,
     locale: "es_NI",
     type: "website",
+    images: [
+      {
+        url: "/images/EmpleadosTodos2.jpeg",
+        alt: `Equipo de ${site.name} en ${site.location}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · ${site.location}`,
+    description: site.description,
+    images: ["/images/EmpleadosTodos2.jpeg"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const origin = siteOrigin();
+  const localBusinessJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: site.name,
+    description: site.description,
+    url: origin,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Masaya",
+      addressCountry: "NI",
+    },
+    ...(whatsappNumber.trim() ? { telephone: whatsappNumber.trim() } : {}),
+  };
+
   return (
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${body.variable} ${inter.variable} h-full antialiased`}
+      className={`${display.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>

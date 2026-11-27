@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { MediaSlot } from "@/components/media-slot";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import {
@@ -27,15 +27,15 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
       <Link
         href={`/productos/${product.slug}`}
         className={`block overflow-hidden ${
-          isFeatured ? "lg:w-[55%] shrink-0" : ""
+          isFeatured ? "lg:w-[44%] shrink-0" : ""
         } ${isRow ? "md:w-[42%] md:max-w-xs shrink-0" : ""}`}
       >
         <MediaSlot
-          variant={isRow ? "catalog" : "product"}
+          variant="catalog"
           label={product.name}
-          quiet={isRow}
+          quiet={isRow || isFeatured}
           className={`transition-transform duration-300 hover:scale-105 ${
-            isFeatured ? "lg:min-h-full lg:aspect-auto lg:h-full" : ""
+            isFeatured ? "lg:min-h-[15rem] lg:h-full" : ""
           } ${isRow ? "md:h-full" : ""}`}
         />
       </Link>

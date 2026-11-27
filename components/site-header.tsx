@@ -3,16 +3,58 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { SocialLinks } from "@/components/social-links";
 import { nav, site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const menuRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const overSlider = pathname === "/" && !scrolled && !open;
 
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (open) setOpen(false);
+  }
+
+  // Cierra el menú con Escape y mantiene el foco dentro del panel
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = menuRef.current?.querySelectorAll<HTMLElement>(
+          'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    const firstLink = document.querySelector<HTMLElement>("#menu-movil a");
+    firstLink?.focus();
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  // Detecta scroll para cambiar estilo del header
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -20,18 +62,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   return (
     <div className="sticky top-0 z-40">
-      <div className="top-bar hidden h-11 md:block">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-end px-4 sm:px-6">
-          <SocialLinks variant="utility" />
-        </div>
-      </div>
-
       <header
         className={`h-[4.5rem] border-b transition-colors duration-300 ${
           overSlider
@@ -39,20 +71,17 @@ export function SiteHeader() {
             : "border-mist bg-white text-navy shadow-md"
         }`}
       >
-        {/* Volvemos a centrar el contenido con max-w-6xl */}
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          
+          {/* Logo + nombre */}
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            {/* Logo con h-16 para que resalte, y levemente más grande */}
             <Image
               src="/images/logo-taller.png"
               alt="Fundición Fuentes Logo"
-              width={200} 
+              width={200}
               height={60}
-              className="h-16 w-auto object-contain" 
-              priority 
+              className="h-12 w-auto md:h-16 object-contain"
+              priority
             />
-            
             <span className="leading-tight">
               <span
                 className={`block font-display text-[0.8rem] font-bold uppercase leading-none tracking-normal min-[400px]:text-lg min-[400px]:tracking-[0.08em] sm:text-xl sm:tracking-[0.12em] ${
@@ -67,6 +96,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
+          {/* Navegación desktop */}
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
             {nav.map((item) => {
               const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -80,8 +110,8 @@ export function SiteHeader() {
                         ? "font-semibold text-white"
                         : "font-semibold text-navy"
                       : overSlider
-                        ? "text-white hover:text-blue-light"
-                        : "text-steel hover:text-navy"
+                      ? "text-white hover:text-blue-light"
+                      : "text-steel hover:text-navy"
                   }`}
                   aria-current={current ? "page" : undefined}
                 >
@@ -94,6 +124,7 @@ export function SiteHeader() {
             </Link>
           </nav>
 
+          {/* Botón hamburguesa — solo móvil */}
           <button
             type="button"
             className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border lg:hidden ${
@@ -101,22 +132,32 @@ export function SiteHeader() {
             }`}
             aria-expanded={open}
             aria-controls="menu-movil"
-            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen((v) => !v)}
           >
-            <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
             <span className="flex flex-col gap-[5px]" aria-hidden="true">
-              <span className={`block h-0.5 w-5 rounded-full bg-current transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+              <span
+                className={`block h-0.5 w-5 rounded-full bg-current transition-transform ${
+                  open ? "translate-y-[7px] rotate-45" : ""
+                }`}
+              />
               <span className={`block h-0.5 w-5 rounded-full bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
-              <span className={`block h-0.5 w-5 rounded-full bg-current transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+              <span
+                className={`block h-0.5 w-5 rounded-full bg-current transition-transform ${
+                  open ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
             </span>
           </button>
         </div>
 
+        {/* Menú móvil desplegable */}
         {open ? (
           <nav
             id="menu-movil"
             className="absolute inset-x-0 top-full border-t border-mist bg-white px-4 py-4 text-navy shadow-lg lg:hidden"
             aria-label="Móvil"
+            ref={menuRef}
           >
             <div className="mb-4 flex items-center justify-between gap-3 border-b border-mist pb-4">
               <div>

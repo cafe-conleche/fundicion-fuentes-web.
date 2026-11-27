@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { MediaSlot } from "@/components/media-slot";
 
 type WorkshopFilmProps = {
   src: string;
   label: string;
   className?: string;
+  hideCaption?: boolean;
 };
 
 function filmSource(src: string): { kind: "file" | "iframe"; src: string } | null {
@@ -30,8 +32,42 @@ function filmSource(src: string): { kind: "file" | "iframe"; src: string } | nul
   return { kind: "file", src: value };
 }
 
-export function WorkshopFilm({ src, label, className = "" }: WorkshopFilmProps) {
+export function WorkshopFilm({
+  src,
+  label,
+  className = "",
+  hideCaption = false,
+}: WorkshopFilmProps) {
   const film = filmSource(src);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.volume = 0;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    void video.play().catch(() => {});
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [film?.src]);
 
   return (
     <figure className={`relative ${className}`}>
@@ -42,6 +78,8 @@ export function WorkshopFilm({ src, label, className = "" }: WorkshopFilmProps) 
               src={film.src}
               title={label}
               className="h-full w-full"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
@@ -50,26 +88,17 @@ export function WorkshopFilm({ src, label, className = "" }: WorkshopFilmProps) 
 
         {film?.kind === "file" ? (
           <video
-            className="w-full h-[400px] bg-navy-darker object-cover object-[center_20%]"
+            ref={videoRef}
+            className="aspect-[16/10] w-full bg-navy-darker object-cover object-[center_20%]"
             controls
-            // 1. Quitamos la opción de volumen y descarga de los controles
-            controlsList="nodownload noplaybackrate noremoteplayback novolume" 
+            controlsList="nodownload noplaybackrate noremoteplayback novolume"
             onContextMenu={(e) => e.preventDefault()}
             playsInline
-            // 2. Esto es clave: el video se renderiza directamente silenciado
-            muted 
-            autoPlay // Opcional: hace que empiece solo
-            loop // Opcional: hace que se repita
+            muted
+            autoPlay
+            loop
             preload="auto"
-            // 3. Forzamos el silencio en cuanto se carga
-            ref={(videoElement) => {
-              if (videoElement) {
-                videoElement.muted = true;
-                videoElement.volume = 0;
-                // Este truco fuerza al navegador a aceptar el silencio
-                videoElement.setAttribute('muted', '');
-              }
-            }}
+            aria-label={label}
           >
             <source src={film.src} type="video/mp4" />
             Su navegador no reproduce este video.
@@ -100,7 +129,9 @@ export function WorkshopFilm({ src, label, className = "" }: WorkshopFilmProps) 
           </div>
         ) : null}
       </div>
-      <figcaption className="mt-3 text-sm text-steel-mid">{label}</figcaption>
+      {hideCaption ? null : (
+        <figcaption className="mt-3 text-sm text-steel-mid">{label}</figcaption>
+      )}
     </figure>
   );
 }
