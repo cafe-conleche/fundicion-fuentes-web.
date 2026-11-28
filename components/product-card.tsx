@@ -21,7 +21,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
 
   return (
     <article
-      className={`card flex flex-col ${
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-mist bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-light hover:shadow-xl ${
         isFeatured ? "lg:flex-row" : ""
       } ${isRow ? "md:flex-row" : ""}`}
     >
@@ -29,7 +29,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
         href={`/productos/${product.slug}`}
         className={`block overflow-hidden ${
           isFeatured ? "lg:w-[44%] shrink-0" : ""
-        } ${isRow ? "md:w-[42%] md:max-w-xs shrink-0" : ""}`}
+        } ${isRow ? "md:w-64 shrink-0" : ""}`}
       >
         {product.imageSrc ? (
           <div
@@ -45,7 +45,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
                 isFeatured
                   ? "(min-width: 1024px) 44vw, 100vw"
                   : isRow
-                    ? "(min-width: 768px) 320px, 100vw"
+                    ? "(min-width: 768px) 256px, 100vw"
                     : "(min-width: 640px) 50vw, 100vw"
               }
               className="object-cover transition-transform duration-500 hover:scale-105"
@@ -63,8 +63,8 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
         )}
       </Link>
       <div
-        className={`flex flex-1 flex-col gap-3 ${
-          isFeatured ? "justify-center p-6 sm:p-8 lg:p-10" : isRow ? "justify-center p-5 md:p-6" : "p-5"
+        className={`relative flex flex-1 flex-col gap-2.5 ${
+          isFeatured ? "justify-center p-6 sm:p-8 lg:p-10" : isRow ? "justify-center p-4 md:p-5" : "p-5"
         }`}
       >
         {category ? (

@@ -23,7 +23,7 @@ export function CategoryPanel({
   return (
     <Link
       href={`/productos#${slug}`}
-      className={`group relative block overflow-hidden rounded-xl border border-mist bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:shadow-lg ${className}`}
+      className={`group relative block overflow-hidden rounded-2xl border border-mist bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:shadow-xl ${className}`}
     >
       {imageSrc ? (
         <div className="relative h-56 w-full overflow-hidden sm:h-64">

@@ -119,9 +119,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link href="/contacto" className="btn btn-primary ml-3 px-5 py-2 text-sm">
-              Cotizar
-            </Link>
           </nav>
 
           {/* Botón hamburguesa — solo móvil */}
@@ -182,9 +179,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link href="/contacto" className="btn btn-primary mt-3 w-full" onClick={() => setOpen(false)}>
-              Cotizar
-            </Link>
           </nav>
         ) : null}
       </header>

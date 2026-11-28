@@ -1,21 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { MediaSlot } from "@/components/media-slot";
 
 type ProductGalleryProps = {
   productName: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
-export function ProductGallery({ productName }: ProductGalleryProps) {
-  const views = [
-    { id: "principal", label: `${productName} — vista principal` },
-    { id: "acabado", label: `${productName} — detalle de acabado` },
-    { id: "taller", label: `${productName} — contexto en taller` },
-    { id: "angulo", label: `${productName} — otra vista de la pieza` },
-  ];
-
-  const [selected, setSelected] = useState(0);
+export function ProductGallery({
+  productName,
+  imageSrc,
+  imageAlt,
+}: ProductGalleryProps) {
   const [zoomOpen, setZoomOpen] = useState(false);
 
   useEffect(() => {
@@ -29,42 +28,31 @@ export function ProductGallery({ productName }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-2xl border border-mist">
-        <MediaSlot variant="product" label={views[selected].label} />
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-mist bg-white shadow-sm">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={imageAlt || productName}
+            fill
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            className="object-cover"
+            priority
+          />
+        ) : (
+          <MediaSlot
+            variant="catalog"
+            label={`${productName} — vista principal`}
+            className="h-full w-full !aspect-auto"
+          />
+        )}
         <button
           type="button"
           onClick={() => setZoomOpen(true)}
-          className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-navy-darker/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-navy"
-          aria-label={`Ampliar vista: ${views[selected].label}`}
+          className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-navy-darker/80 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-navy"
+          aria-label={`Ampliar imagen de ${productName}`}
         >
           Ampliar vista
         </button>
-      </div>
-
-      <div className="mt-3 grid grid-cols-4 gap-2" role="tablist" aria-label="Vistas de la pieza">
-        {views.map((view, idx) => {
-          const active = idx === selected;
-          return (
-            <button
-              key={view.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelected(idx)}
-              className={`overflow-hidden rounded-lg border-2 text-left transition ${
-                active ? "border-blue ring-2 ring-blue/25" : "border-transparent opacity-80 hover:opacity-100"
-              }`}
-              aria-label={view.label}
-            >
-              <MediaSlot
-                variant="product"
-                label={view.label}
-                quiet
-                className="!aspect-square"
-              />
-            </button>
-          );
-        })}
       </div>
 
       {zoomOpen ? (
@@ -72,11 +60,11 @@ export function ProductGallery({ productName }: ProductGalleryProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-navy-darker/90 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={views[selected].label}
+          aria-label={productName}
           onClick={() => setZoomOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/20 bg-navy-deep shadow-2xl"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/20 bg-navy-deep shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -87,7 +75,23 @@ export function ProductGallery({ productName }: ProductGalleryProps) {
             >
               ✕
             </button>
-            <MediaSlot variant="product" label={views[selected].label} />
+            <div className="relative aspect-[4/3] w-full">
+              {imageSrc ? (
+                <Image
+                  src={imageSrc}
+                  alt={imageAlt || productName}
+                  fill
+                  sizes="100vw"
+                  className="object-contain bg-navy-darker"
+                />
+              ) : (
+                <MediaSlot
+                  variant="catalog"
+                  label={`${productName} — vista principal`}
+                  className="h-full w-full !aspect-auto"
+                />
+              )}
+            </div>
           </div>
         </div>
       ) : null}

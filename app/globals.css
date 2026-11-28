@@ -98,6 +98,15 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
+/* ── Page hero banner ──────────────────────────────────────────────────── */
+.page-hero {
+  background-color: #09173d;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 88% 15%, rgba(238, 28, 36, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 12% 85%, rgba(37, 99, 235, 0.28), transparent 65%),
+    linear-gradient(135deg, #081440 0%, #142c6e 55%, #1e3a8a 100%);
+}
+
 /* ── Steel grid pattern ────────────────────────────────────────────────── */
 .steel-grid {
   background-color: var(--navy-deep);
@@ -367,7 +376,29 @@ h1, h2, h3, h4 {
   transform: none;
 }
 
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.1);
+  }
+}
+
+.ember-spark {
+  animation: ember-rise 2.6s ease-out infinite;
+}
+.ember-spark-delay-1 { animation-delay: 0.6s; }
+.ember-spark-delay-2 { animation-delay: 1.2s; }
+.ember-spark-delay-3 { animation-delay: 1.8s; }
+
 @media (prefers-reduced-motion: reduce) {
+  .ember-spark,
   .reveal,
   .history-panel,
   .history-panel img,

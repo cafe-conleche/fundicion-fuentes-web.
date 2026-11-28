@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MediaSlot } from "@/components/media-slot";
+import { PageHeroBackdrop } from "@/components/page-hero-backdrop";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ServiceRow } from "@/components/service-row";
 import { WhatsappLink } from "@/components/whatsapp-link";
@@ -12,14 +13,17 @@ export const metadata: Metadata = {
 
 const printerHighlights = [
   {
+    number: "01",
     title: "Prototipos y validación previa",
     text: "Permite visualizar volumen, encastre o geometría antes de fabricar una pieza definitiva.",
   },
   {
+    number: "02",
     title: "Modelos base para moldeo",
     text: "Complementa el trabajo tradicional del taller apoyando la preparación de patrones y moldes.",
   },
   {
+    number: "03",
     title: "Piezas bajo requerimiento",
     text: "Cada trabajo se evalúa según archivo o muestra; materiales y alcances se confirman al cotizar.",
   },
@@ -31,8 +35,8 @@ export default function ServiciosPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-navy-deep text-white">
-        <div className="steel-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <section className="page-hero relative overflow-hidden border-b border-white/10 text-white">
+        <PageHeroBackdrop />
         <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-light">
             Oferta del taller · {site.location}
@@ -47,28 +51,26 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      {/* Apartado destacado: Nueva Impresora 3D */}
+      {/* Apartado destacado: Impresión 3D integrada en paleta clara */}
       {printerService ? (
         <section
-          className="bg-paper py-8 sm:py-10"
+          className="border-b border-mist/80 bg-[#eef3fa] py-10 sm:py-12"
           aria-labelledby="servicio-3d-titulo"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-darker via-navy-deep to-navy px-6 py-12 text-white shadow-xl sm:px-10 md:py-14">
-              <div className="steel-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-              <ScrollReveal className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+            <ScrollReveal className="relative overflow-hidden rounded-3xl border border-mist bg-white p-6 shadow-md sm:p-10">
+              <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-ember/50 bg-ember/20 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-white">
-                    <span className="h-2 w-2 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="inline-flex items-center rounded-full border border-blue/25 bg-blue/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-navy">
                     Nuevo equipamiento en el taller
                   </span>
                   <h2
                     id="servicio-3d-titulo"
-                    className="mt-4 font-display text-4xl font-bold leading-none sm:text-5xl"
+                    className="mt-4 font-display text-4xl font-bold leading-none text-navy sm:text-5xl"
                   >
                     {printerService.name} para prototipos y moldes
                   </h2>
-                  <p className="mt-4 max-w-2xl text-base leading-7 text-blue-light">
+                  <p className="mt-4 max-w-2xl text-base leading-7 text-steel">
                     {printerService.description}
                   </p>
 
@@ -76,12 +78,21 @@ export default function ServiciosPage() {
                     {printerHighlights.map((item) => (
                       <div
                         key={item.title}
-                        className="rounded-xl border border-white/10 bg-white/[0.05] p-4"
+                        className="group relative overflow-hidden rounded-xl border border-mist bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:bg-white hover:shadow-md"
                       >
-                        <h3 className="font-display text-lg font-semibold text-white">
+                        <span
+                          className="pointer-events-none absolute right-2 bottom-0 select-none font-display text-5xl font-bold leading-none text-navy/[0.04]"
+                          aria-hidden="true"
+                        >
+                          {item.number}
+                        </span>
+                        <span className="font-display text-xl font-bold text-blue">
+                          {item.number}
+                        </span>
+                        <h3 className="relative mt-2 font-display text-lg font-semibold text-navy">
                           {item.title}
                         </h3>
-                        <p className="mt-1.5 text-xs leading-5 text-blue-light/85">
+                        <p className="relative mt-1.5 text-xs leading-5 text-steel">
                           {item.text}
                         </p>
                       </div>
@@ -99,22 +110,22 @@ export default function ServiciosPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+                  <div className="overflow-hidden rounded-2xl border border-mist shadow-sm">
                     <MediaSlot
                       variant="catalog"
                       label="Impresora 3D adquirida por el taller y ejemplos de prototipos"
                     />
                   </div>
                 </div>
-              </ScrollReveal>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
       ) : null}
 
       {/* Servicios principales del taller */}
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-        <ScrollReveal>
+      <div className="bg-paper py-10 sm:py-14">
+        <ScrollReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="space-y-6">
             {coreServices.map((service, index) => (
               <ServiceRow
@@ -122,6 +133,7 @@ export default function ServiciosPage() {
                 name={service.name}
                 description={service.description}
                 whatsappMessage={serviceWhatsappMessage(service.name)}
+                imageSrc={"imageSrc" in service ? service.imageSrc : undefined}
                 reverse={index % 2 === 1}
               />
             ))}

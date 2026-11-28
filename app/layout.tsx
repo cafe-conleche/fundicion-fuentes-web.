@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Barlow_Semi_Condensed, Inter } from "next/font/google";
-import { DemoBanner } from "@/components/demo-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappFab } from "@/components/whatsapp-fab";
@@ -81,7 +80,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
-        <DemoBanner />
         <SiteHeader />
         <main id="contenido" className="flex flex-1 flex-col">
           {children}

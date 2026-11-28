@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeroBackdrop } from "@/components/page-hero-backdrop";
 import { ProductCard } from "@/components/product-card";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsappLink } from "@/components/whatsapp-link";
@@ -18,8 +19,8 @@ export default function ProductosPage() {
   return (
     <>
       {/* Encabezado */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-navy-deep text-white">
-        <div className="steel-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <section className="page-hero relative overflow-hidden border-b border-white/10 text-white">
+        <PageHeroBackdrop />
         <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-light">
             Catálogo · {site.location}

@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import { MediaSlot } from "@/components/media-slot";
 import { WhatsappLink } from "@/components/whatsapp-link";
 
@@ -19,21 +19,19 @@ export function ServiceRow({
 }: ServiceRowProps) {
   return (
     <article
-      className={`card grid gap-0 overflow-hidden md:grid-cols-5 ${
-        reverse ? "md:[&>*:first-child]:order-2" : ""
+      className={`group grid items-center gap-6 border-b border-mist/80 pb-6 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-10 ${
+        reverse ? "lg:[&>*:first-child]:order-2" : ""
       }`}
     >
-      {/* IMAGEN: Ocupa 3/5 del ancho. h-full para que llegue hasta abajo.
-          object-cover para que llene el espacio sin dejar márgenes. */}
-      <div className="relative w-full overflow-hidden bg-paper h-[300px] md:h-full md:col-span-3">
+      {/* Imagen compacta */}
+      <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-navy-deep shadow-sm sm:h-60 lg:col-span-5">
         {imageSrc ? (
           <Image
             src={imageSrc}
             alt={`Proceso: ${name}`}
             fill
-            // object-cover llena el espacio. Como la columna es ancha (3/5), no recorta mucho.
-            className="object-cover object-center" 
-            sizes="(max-width: 768px) 100vw, 60vw"
+            className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 1024px) 100vw, 42vw"
           />
         ) : (
           <MediaSlot
@@ -43,15 +41,25 @@ export function ServiceRow({
           />
         )}
       </div>
-      
-      {/* TEXTO: Ocupa 2/5 del ancho. Se centra verticalmente. */}
-      <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 lg:p-10 md:col-span-2">
-        <p className="eyebrow">Servicio</p>
-        <h2 className="font-display text-2xl font-semibold text-navy sm:text-3xl">{name}</h2>
-        <p className="text-sm leading-7 text-steel">{description}</p>
-        <WhatsappLink message={whatsappMessage} className="w-fit">
-          Consultar por WhatsApp
-        </WhatsappLink>
+
+      {/* Texto editorial abierto con línea lateral */}
+      <div className="flex flex-col justify-center lg:col-span-7">
+        <div className="border-l-2 border-blue pl-4">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-blue">
+            Servicio del taller
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-bold text-navy sm:text-3xl">
+            {name}
+          </h2>
+        </div>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-steel sm:text-base sm:leading-7">
+          {description}
+        </p>
+        <div className="mt-4">
+          <WhatsappLink message={whatsappMessage} variant="ghost" className="w-fit py-2 text-sm">
+            Consultar por WhatsApp
+          </WhatsappLink>
+        </div>
       </div>
     </article>
   );

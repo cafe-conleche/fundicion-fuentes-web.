@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactFacts } from "@/components/contact-facts";
+import { PageHeroBackdrop } from "@/components/page-hero-backdrop";
 import { QuoteForm } from "@/components/quote-form";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsappLink } from "@/components/whatsapp-link";
-import { generalWhatsappMessage, site } from "@/lib/site";
+import { generalWhatsappMessage, site, whatsappNumber } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -30,8 +30,8 @@ export default function ContactoPage() {
   return (
     <>
       {/* Encabezado */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-navy-deep text-white">
-        <div className="steel-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <section className="page-hero relative overflow-hidden border-b border-white/10 text-white">
+        <PageHeroBackdrop />
         <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-light">
             {site.location}
@@ -50,17 +50,35 @@ export default function ContactoPage() {
             >
               Ir al formulario ↓
             </a>
-            <WhatsappLink message={generalWhatsappMessage} variant="green">
-              Escribir por WhatsApp
-            </WhatsappLink>
           </div>
         </div>
       </section>
 
-      {/* Tarjetas de datos del taller */}
-      <section className="border-y border-mist/80 bg-[#eef3fa]">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-10">
-          <ContactFacts />
+      {/* Tarjeta única de contacto directo por WhatsApp */}
+      <section className="border-y border-mist/80 bg-[#eef3fa] py-8">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-mist border-l-4 border-l-whatsapp bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-7">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-whatsapp-dark">
+                Atención directa por WhatsApp
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-navy sm:text-3xl">
+                {whatsappNumber.trim()
+                  ? whatsappNumber
+                  : "Canal directo de cotización y consultas"}
+              </p>
+              <p className="mt-1 text-sm text-steel">
+                Km 30.8 Masaya-Granada, Masaya · Lun-Vie 8:00 AM – 5:00 PM · Sáb 8:00 AM – 2:00 PM
+              </p>
+            </div>
+            <WhatsappLink
+              message={generalWhatsappMessage}
+              variant="green"
+              className="w-full shrink-0 sm:w-auto"
+            >
+              Abrir WhatsApp
+            </WhatsappLink>
+          </div>
         </div>
       </section>
 

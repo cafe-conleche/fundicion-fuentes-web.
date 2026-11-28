@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import {
   getCategory,
   getProduct,
   products,
-  productsByCategory,
   productWhatsappMessage,
   site,
   siteOrigin,
@@ -40,9 +38,6 @@ export default async function ProductoPage({
   if (!product) notFound();
 
   const category = getCategory(product.category);
-  const related = productsByCategory(product.category).filter(
-    (item) => item.slug !== product.slug,
-  );
   const whatsappMessage = productWhatsappMessage(product.name);
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -77,10 +72,16 @@ export default async function ProductoPage({
         ) : null}
       </p>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-        <ProductGallery productName={product.name} />
+      <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="lg:col-span-5">
+          <ProductGallery
+            productName={product.name}
+            imageSrc={"imageSrc" in product ? product.imageSrc : undefined}
+            imageAlt={product.imageAlt}
+          />
+        </div>
 
-        <div className="lg:sticky lg:top-28">
+        <div className="lg:col-span-7 lg:sticky lg:top-28">
           {category ? (
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-steel">
               {category.name}
@@ -88,7 +89,9 @@ export default async function ProductoPage({
           ) : null}
           <h1 className="mt-2 font-display text-4xl text-navy">{product.name}</h1>
           <p className="mt-4 text-base leading-7 text-steel">{product.description}</p>
-          <p className="mt-4 text-sm text-steel">Sin precio publicado. La cotización se hace por WhatsApp.</p>
+          <p className="mt-4 text-sm text-steel">
+            Sin precio publicado. La cotización se hace por WhatsApp.
+          </p>
           <div className="mt-8 hidden lg:block">
             <WhatsappLink message={whatsappMessage}>
               Consultar este producto por WhatsApp
@@ -96,19 +99,6 @@ export default async function ProductoPage({
           </div>
         </div>
       </div>
-
-      {related.length > 0 ? (
-        <section className="mt-14 border-t border-mist pt-10" aria-labelledby="relacionados-titulo">
-          <h2 id="relacionados-titulo" className="font-display text-2xl font-semibold text-navy sm:text-3xl">
-            Otras piezas en {category?.name ?? "esta categoría"}
-          </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <ProductCard key={item.slug} product={item} variant="compact" />
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <div
         className="fixed inset-x-0 bottom-0 z-40 border-t border-mist bg-white/95 p-4 backdrop-blur-sm lg:hidden"

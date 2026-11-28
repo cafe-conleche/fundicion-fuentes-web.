@@ -66,7 +66,7 @@ const slides = [
   },
 ] as const;
 
-const slideDurationMs = 7000;
+const slideDurationMs = 5500;
 
 export function HeroSlider() {
   const [{ index, previous }, setSlide] = useState({ index: 0, previous: 0 });
@@ -105,8 +105,6 @@ export function HeroSlider() {
       aria-roledescription="carrusel"
       aria-label="Presentación de Fundición Fuentes"
       tabIndex={0}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -204,27 +202,35 @@ export function HeroSlider() {
       </button>
 
       <div className="absolute bottom-5 left-0 right-0 z-20 mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 md:bottom-7">
-        {/* Capítulos en desktop / puntos en móvil */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Capítulos destacados con barra superior */}
+        <div className="flex flex-wrap items-center gap-2">
           {slides.map((slide, slideIndex) => {
             const active = slideIndex === index;
             return (
               <button
                 key={slide.id}
                 type="button"
-                className={`group flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`group relative overflow-hidden rounded-lg border px-3.5 py-2 text-left text-xs font-semibold backdrop-blur-md transition-all ${
                   active
-                    ? "border-ember bg-navy-darker/80 text-white shadow-md"
-                    : "border-white/20 bg-navy-darker/40 text-white/75 hover:border-white/50 hover:text-white"
+                    ? "border-white/50 bg-navy/85 text-white shadow-lg"
+                    : "border-white/20 bg-navy-darker/45 text-white/80 hover:border-white/45 hover:bg-navy-darker/70 hover:text-white"
                 }`}
                 aria-label={`Ir a la diapositiva ${slideIndex + 1}: ${slide.shortLabel}`}
                 aria-current={active ? "true" : undefined}
                 onClick={() => go(slideIndex)}
               >
-                <span className={active ? "text-ember" : "text-blue-light/80"}>
-                  {String(slideIndex + 1).padStart(2, "0")}
+                <span
+                  className={`absolute inset-x-0 top-0 h-0.5 transition-all ${
+                    active ? "bg-ember" : "bg-transparent group-hover:bg-blue-light/50"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="flex items-center gap-2">
+                  <span className={active ? "text-ember font-bold" : "text-blue-light/80"}>
+                    {String(slideIndex + 1).padStart(2, "0")}
+                  </span>
+                  <span className="hidden sm:inline">{slide.shortLabel}</span>
                 </span>
-                <span className="hidden md:inline">{slide.shortLabel}</span>
               </button>
             );
           })}
@@ -234,7 +240,7 @@ export function HeroSlider() {
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Reanudar presentación" : "Pausar presentación"}
               aria-pressed={paused}
-              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-navy-darker/50 text-xs text-white backdrop-blur-sm transition hover:bg-navy/80"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-navy-darker/55 text-xs text-white backdrop-blur-md transition hover:bg-navy/80"
             >
               {paused ? "▶" : "❚❚"}
             </button>

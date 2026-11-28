@@ -16,7 +16,7 @@ export function SiteFooter() {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-12 md:py-14">
         {/* Marca */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5">
           <Link href="/" className="inline-flex items-center gap-3">
             <Image
               src="/images/logo-taller.png"
@@ -38,7 +38,7 @@ export function SiteFooter() {
             <span className="h-1 w-8 rounded-full bg-ember" />
             <span className="h-1 w-4 rounded-full bg-blue-mid" />
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-blue-light/85">
+          <p className="mt-4 max-w-sm text-sm leading-6 text-blue-light/90">
             {site.tagline}
           </p>
           <div className="mt-5">
@@ -66,44 +66,37 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        {/* Contacto */}
-        <div className="lg:col-span-5">
+        {/* Contacto limpio sin cajas */}
+        <div className="lg:col-span-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-light">
-            Información del taller
+            Contacto del taller
           </p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <dl className="mt-4 space-y-4 divide-y divide-white/10 text-sm">
             {facts.map((fact) => {
               const displayValue =
                 fact.id === "horario"
-                  ? "Lun-Vie: 8:00 AM - 5:00 PM\nSáb: 8:00 AM - 2:00 PM"
+                  ? "Lun-Vie: 8:00 AM - 5:00 PM · Sáb: 8:00 AM - 2:00 PM"
                   : fact.value;
 
               return (
-                <li
-                  key={fact.id}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
-                >
-                  <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-blue-light/80">
+                <div key={fact.id} className="pt-3 first:pt-0">
+                  <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-blue-light/75">
                     {fact.label}
-                  </span>
-                  <span className="mt-1 block whitespace-pre-line text-sm font-medium text-white/95">
-                    {displayValue}
-                  </span>
-                </li>
+                  </dt>
+                  <dd className="mt-0.5 text-white/95">{displayValue}</dd>
+                </div>
               );
             })}
-            <li className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
-              <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-blue-light/80">
-                Cotizaciones
-              </span>
+            <div className="pt-3">
               <Link
                 href="/contacto#cotizacion"
-                className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-white transition-colors hover:text-blue-light"
+                className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-blue-light"
               >
-                Ir al formulario →
+                Solicitar cotización
+                <span aria-hidden="true">→</span>
               </Link>
-            </li>
-          </ul>
+            </div>
+          </dl>
         </div>
       </div>
 

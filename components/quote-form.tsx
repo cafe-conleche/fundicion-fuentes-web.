@@ -28,7 +28,6 @@ function buildQuoteMessage(data: FormData): {
 export function QuoteForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function readValidatedForm(): { name: string; message: string } | null {
@@ -63,18 +62,6 @@ export function QuoteForm() {
     const payload = readValidatedForm();
     if (!payload) return;
     window.open(whatsappHref(payload.message), "_blank", "noopener,noreferrer");
-  }
-
-  async function onCopySummary() {
-    const payload = readValidatedForm();
-    if (!payload) return;
-    try {
-      await navigator.clipboard.writeText(payload.message);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setError("No se pudo copiar automáticamente. Use el envío por correo o WhatsApp.");
-    }
   }
 
   return (
@@ -154,14 +141,6 @@ export function QuoteForm() {
           Enviar por WhatsApp
         </button>
       </div>
-
-      <button
-        type="button"
-        onClick={onCopySummary}
-        className="w-full rounded-lg border border-mist bg-paper px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue"
-      >
-        {copied ? "Resumen copiado al portapapeles" : "Copiar resumen de cotización"}
-      </button>
 
       {sent ? (
         <p className="text-sm leading-6 text-steel" role="status">
