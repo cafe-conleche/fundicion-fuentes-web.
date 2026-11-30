@@ -96,7 +96,7 @@ export function ProcessShowcase() {
                   onMouseEnter={() => setActiveIndex(index)}
                   className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-500 ${
                     active
-                      ? "-translate-y-1.5 border-blue shadow-xl ring-1 ring-blue/20"
+                      ? "-translate-y-1.5 border-ember/45 shadow-xl ring-1 ring-ember/20"
                       : "border-mist shadow-sm hover:-translate-y-1 hover:border-blue-light hover:shadow-lg"
                   }`}
                 >
@@ -116,26 +116,20 @@ export function ProcessShowcase() {
                     />
                     <div className="absolute bottom-3 left-3">
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white transition-colors ${
-                          active ? "bg-blue" : "bg-navy-darker/80"
+                        className={`inline-flex items-center rounded-full px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white transition-colors ${
+                          active ? "bg-ember" : "bg-navy-darker/80"
                         }`}
                       >
-                        {stage.step} · {stage.label}
+                        {stage.label}
                       </span>
                     </div>
                   </div>
 
-                  <div className="relative flex flex-1 flex-col p-5">
-                    <span
-                      className="pointer-events-none absolute right-3 bottom-1 select-none font-display text-6xl font-bold leading-none text-navy/[0.04]"
-                      aria-hidden="true"
-                    >
-                      {stage.step}
-                    </span>
-                    <h3 className="relative font-display text-xl font-bold text-navy">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-xl font-bold text-navy">
                       {stage.title}
                     </h3>
-                    <p className="relative mt-2 text-sm leading-6 text-steel">
+                    <p className="mt-2 text-sm leading-6 text-steel">
                       {stage.text}
                     </p>
                   </div>

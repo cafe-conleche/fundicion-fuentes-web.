@@ -5,40 +5,40 @@ const chapters = [
   {
     id: "comienzo",
     step: "01",
-    era: "Los primeros años",
-    title: "El inicio del taller en Masaya",
-    text: "Aquí empieza cada pieza: el espacio, el horno y el metal por fundir. Los primeros años de trabajo se forjaron con esfuerzo, dedicación y trato directo en el piso del taller.",
-    highlight: "Oficio artesanal e industrial transmitido desde el origen.",
+    era: "1985 · Fundación",
+    title: "El inicio del taller con Jorge Fuentes",
+    text: "En 1985, Jorge Fuentes funda el Taller de Fundición Fuentes en el kilómetro 30.8 de la carretera Masaya–Granada, iniciando la fabricación de piezas fundidas para atender la demanda industrial de Nicaragua.",
+    highlight: "Origen familiar forjado en el horno, la arena de moldeo y el trato directo.",
     image: "/images/InicioTaller.jpg",
     alt: "Fundadores del taller con una pieza fundida.",
   },
   {
     id: "fundicion",
     step: "02",
-    era: "El oficio",
-    title: "Un oficio que se sostiene con honradez",
-    text: "La historia del taller es fundir metal y entregar la pieza a quien la necesita. Ese gesto es la base de nuestra casa, cumpliendo con palabra en cada colada.",
-    highlight: "Trayectoria construida trabajo a trabajo, sin promesas vacías.",
+    era: "Consolidación industrial",
+    title: "Hierro colado, aluminio y bronce para trabajo pesado",
+    text: "Con décadas de servicio continuo en el mercado nicaragüense, el taller se consolidó atendiendo a industrias mineras, metalmecánicas y de movimiento de tierras con piezas confiables y duraderas.",
+    highlight: "Más de tres décadas y media de respaldo en sectores industriales exigentes.",
     image: "/images/InicioTaller3.jpg",
     alt: "Colada en el taller de Fundición Fuentes.",
   },
   {
     id: "evolucion",
     step: "03",
-    era: "El paso de los años",
-    title: "Del molde al torno en el mismo lugar",
-    text: "Con el tiempo la maquinaria de torno acompañó a la pieza fundida, permitiendo perfeccionar ajustes, medidas y acabados sin salir del taller.",
-    highlight: "Fundición y maquinado integrados bajo un mismo techo.",
+    era: "Mecanizado integral",
+    title: "Tornos, fresadoras y taladros bajo un mismo techo",
+    text: "La incorporación de maquinaria de mecanizado permitió acompañar cada pieza fundida con rectificado, perforado y ajuste dimensional en el propio taller.",
+    highlight: "Fundición y mecanizado de metales integrados en un solo proceso.",
     image: "/images/PinachoMaquina.jpeg",
     alt: "Torno del taller de Fundición Fuentes.",
   },
   {
     id: "presente",
     step: "04",
-    era: "Hoy y futuro",
-    title: "Un equipo consolidado que sigue el metal",
-    text: "Hoy el taller reúne experiencia acumulada y nuevas herramientas como la impresión 3D para prototipos y modelos base, manteniendo la misma exigencia en cada entrega.",
-    highlight: "Experiencia comprobada abierta a nuevas tecnologías.",
+    era: "Presente y continuidad",
+    title: "Legado continuo bajo la dirección de Javier Fuentes",
+    text: "Hoy, con Javier Fuentes —hijo del fundador— al frente y un equipo comprometido, el taller suma más de 40 años de oficio incorporando nuevas herramientas como la impresión 3D para prototipos y moldes.",
+    highlight: "Tradición desde 1985 abierta a soluciones modernas para la industria.",
     image: "/images/FOTO_ACTUAL.jpg",
     alt: "Equipo actual del taller de Fundición Fuentes.",
   },
@@ -53,24 +53,23 @@ export function HistoryTimeline() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Historia y trayectoria</p>
+            <p className="eyebrow">Historia y trayectoria · Desde 1985</p>
             <h2
               id="historia-titulo"
               className="mt-3 max-w-2xl font-display text-4xl font-bold text-navy sm:text-5xl"
             >
-              Años de oficio en Masaya
+              Más de cuatro décadas de oficio en Masaya
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-steel">
-            Recorrido continuo por las etapas que han dado forma al taller. Los años exactos y fundadores se integrarán tras su validación oficial.
+            Desde 1985 fabricando piezas industriales en Nicaragua, evolucionando de la fundición tradicional al mecanizado integral y prototipado.
           </p>
         </div>
 
-        {/* Línea de tiempo vertical animada al scroll (sin requerir clics) */}
+        {/* Línea de tiempo vertical animada al scroll */}
         <div className="relative mt-12">
-          {/* Eje central en desktop / izquierdo en móvil */}
           <div
-            className="pointer-events-none absolute top-4 bottom-4 left-4 w-0.5 bg-gradient-to-b from-navy via-blue to-navy-deep lg:left-1/2 lg:-translate-x-1/2"
+            className="pointer-events-none absolute top-4 bottom-4 left-3 w-0.5 bg-gradient-to-b from-navy via-blue to-navy-deep sm:left-4 lg:left-1/2 lg:-translate-x-1/2"
             aria-hidden="true"
           />
 
@@ -78,18 +77,16 @@ export function HistoryTimeline() {
             {chapters.map((chapter, index) => {
               const reversed = index % 2 === 1;
               return (
-                <li key={chapter.id} className="relative pl-12 lg:pl-0">
-                  {/* Nodo de etapa */}
+                <li key={chapter.id} className="relative pl-9 sm:pl-12 lg:pl-0">
                   <span
-                    className="absolute top-6 left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-navy font-display text-xs font-bold text-white shadow-md ring-2 ring-blue/30 lg:left-1/2"
+                    className="absolute top-6 left-3 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-navy shadow-md ring-2 ring-ember/25 sm:left-4 lg:left-1/2"
                     aria-hidden="true"
                   >
-                    {chapter.step}
+                    <span className="h-2 w-2 rounded-full bg-ember" />
                   </span>
 
                   <ScrollReveal delayMs={index * 70}>
                     <article className="group relative overflow-hidden rounded-2xl border border-mist bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:shadow-xl lg:grid lg:grid-cols-12">
-
                       <div
                         className={`relative aspect-[4/3] overflow-hidden bg-navy-deep lg:col-span-6 lg:aspect-auto lg:min-h-[19rem] ${
                           reversed ? "lg:order-2" : ""
@@ -112,17 +109,11 @@ export function HistoryTimeline() {
                       </div>
 
                       <div
-                        className={`relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 ${
+                        className={`flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 ${
                           reversed ? "lg:order-1" : ""
                         }`}
                       >
-                        <span
-                          className="pointer-events-none absolute right-4 bottom-2 select-none font-display text-7xl font-bold leading-none text-navy/[0.04]"
-                          aria-hidden="true"
-                        >
-                          {chapter.step}
-                        </span>
-                        <p className="eyebrow text-blue">Etapa {chapter.step}</p>
+                        <p className="eyebrow text-blue">{chapter.era}</p>
                         <h3 className="mt-2.5 font-display text-2xl font-bold text-navy sm:text-3xl">
                           {chapter.title}
                         </h3>
@@ -130,7 +121,7 @@ export function HistoryTimeline() {
                           {chapter.text}
                         </p>
                         <div className="mt-4 rounded-xl border border-mist bg-paper px-4 py-3">
-                          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-blue">
+                          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ember">
                             Lo que define esta etapa
                           </p>
                           <p className="mt-0.5 text-sm font-medium text-navy">

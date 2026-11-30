@@ -13,17 +13,14 @@ export const metadata: Metadata = {
 
 const printerHighlights = [
   {
-    number: "01",
     title: "Prototipos y validación previa",
     text: "Permite visualizar volumen, encastre o geometría antes de fabricar una pieza definitiva.",
   },
   {
-    number: "02",
     title: "Modelos base para moldeo",
     text: "Complementa el trabajo tradicional del taller apoyando la preparación de patrones y moldes.",
   },
   {
-    number: "03",
     title: "Piezas bajo requerimiento",
     text: "Cada trabajo se evalúa según archivo o muestra; materiales y alcances se confirman al cotizar.",
   },
@@ -61,7 +58,8 @@ export default function ServiciosPage() {
             <ScrollReveal className="relative overflow-hidden rounded-3xl border border-mist bg-white p-6 shadow-md sm:p-10">
               <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <span className="inline-flex items-center rounded-full border border-blue/25 bg-blue/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-navy">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-ember/30 bg-ember/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-ember">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
                     Nuevo equipamiento en el taller
                   </span>
                   <h2
@@ -78,21 +76,13 @@ export default function ServiciosPage() {
                     {printerHighlights.map((item) => (
                       <div
                         key={item.title}
-                        className="group relative overflow-hidden rounded-xl border border-mist bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:bg-white hover:shadow-md"
+                        className="rounded-xl border border-mist bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-light hover:bg-white hover:shadow-md"
                       >
-                        <span
-                          className="pointer-events-none absolute right-2 bottom-0 select-none font-display text-5xl font-bold leading-none text-navy/[0.04]"
-                          aria-hidden="true"
-                        >
-                          {item.number}
-                        </span>
-                        <span className="font-display text-xl font-bold text-blue">
-                          {item.number}
-                        </span>
-                        <h3 className="relative mt-2 font-display text-lg font-semibold text-navy">
+                        <div className="h-0.5 w-8 rounded-full bg-ember" aria-hidden="true" />
+                        <h3 className="mt-3 font-display text-lg font-semibold text-navy">
                           {item.title}
                         </h3>
-                        <p className="relative mt-1.5 text-xs leading-5 text-steel">
+                        <p className="mt-1.5 text-xs leading-5 text-steel">
                           {item.text}
                         </p>
                       </div>

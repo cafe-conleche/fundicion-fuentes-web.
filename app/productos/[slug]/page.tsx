@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProductGallery } from "@/components/product-gallery";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import {
@@ -30,9 +31,27 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductoPage({
+function ProductoFallback() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+      <div className="h-5 w-40 animate-pulse rounded bg-mist" />
+      <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="aspect-[4/3] animate-pulse rounded-2xl bg-mist lg:col-span-5" />
+        <div className="space-y-4 lg:col-span-7">
+          <div className="h-4 w-28 animate-pulse rounded bg-mist" />
+          <div className="h-10 w-3/4 animate-pulse rounded bg-mist" />
+          <div className="h-20 w-full animate-pulse rounded bg-mist" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function ProductoContent({
   params,
-}: PageProps<"/productos/[slug]">) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
@@ -82,12 +101,14 @@ export default async function ProductoPage({
         </div>
 
         <div className="lg:col-span-7 lg:sticky lg:top-28">
-          {category ? (
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-steel">
-              {category.name}
-            </p>
-          ) : null}
-          <h1 className="mt-2 font-display text-4xl text-navy">{product.name}</h1>
+          <div className="border-l-2 border-ember pl-4">
+            {category ? (
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember">
+                {category.name}
+              </p>
+            ) : null}
+            <h1 className="mt-1.5 font-display text-4xl text-navy">{product.name}</h1>
+          </div>
           <p className="mt-4 text-base leading-7 text-steel">{product.description}</p>
           <p className="mt-4 text-sm text-steel">
             Sin precio publicado. La cotización se hace por WhatsApp.
@@ -110,5 +131,13 @@ export default async function ProductoPage({
         </WhatsappLink>
       </div>
     </div>
+  );
+}
+
+export default function ProductoPage({ params }: PageProps<"/productos/[slug]">) {
+  return (
+    <Suspense fallback={<ProductoFallback />}>
+      <ProductoContent params={params} />
+    </Suspense>
   );
 }

@@ -23,7 +23,8 @@ export function SiteFooter() {
               alt={site.name}
               width={48}
               height={48}
-              className="h-12 w-auto object-contain"
+              style={{ width: "auto" }}
+              className="h-12 object-contain"
             />
             <span>
               <span className="block font-display text-2xl font-bold uppercase tracking-[0.1em] text-white">
@@ -58,7 +59,7 @@ export function SiteFooter() {
                   href={item.href}
                   className="inline-flex items-center gap-1.5 text-white/80 transition-all hover:translate-x-0.5 hover:text-white"
                 >
-                  <span className="text-blue-mid" aria-hidden="true">›</span>
+                  <span className="text-ember" aria-hidden="true">›</span>
                   {item.label}
                 </Link>
               </li>
@@ -66,28 +67,30 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        {/* Contacto limpio sin cajas */}
+        {/* Contacto limpio en 2 columnas sin líneas */}
         <div className="lg:col-span-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-light">
             Contacto del taller
           </p>
-          <dl className="mt-4 space-y-4 divide-y divide-white/10 text-sm">
+          <dl className="mt-4 grid gap-x-6 gap-y-5 text-sm sm:grid-cols-2">
             {facts.map((fact) => {
               const displayValue =
                 fact.id === "horario"
-                  ? "Lun-Vie: 8:00 AM - 5:00 PM · Sáb: 8:00 AM - 2:00 PM"
+                  ? "Lun-Vie: 8:00 AM - 5:00 PM\nSáb: 8:00 AM - 2:00 PM"
                   : fact.value;
 
               return (
-                <div key={fact.id} className="pt-3 first:pt-0">
+                <div key={fact.id} className={fact.id === "horario" ? "sm:col-span-2" : ""}>
                   <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-blue-light/75">
                     {fact.label}
                   </dt>
-                  <dd className="mt-0.5 text-white/95">{displayValue}</dd>
+                  <dd className="mt-1 whitespace-pre-line leading-relaxed text-white/95">
+                    {displayValue}
+                  </dd>
                 </div>
               );
             })}
-            <div className="pt-3">
+            <div className="sm:col-span-2">
               <Link
                 href="/contacto#cotizacion"
                 className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-blue-light"
@@ -108,7 +111,7 @@ export function SiteFooter() {
           </p>
           <a
             href="#contenido"
-            className="font-semibold text-blue-light/90 transition-colors hover:text-white"
+            className="font-semibold text-blue-light/90 transition-colors hover:text-ember"
           >
             Volver arriba ↑
           </a>

@@ -45,27 +45,45 @@ export default function Home() {
           className="pointer-events-none absolute -left-10 top-6 h-64 w-64 text-navy/[0.045] sm:h-80 sm:w-80"
           aria-hidden="true"
         >
-          <circle cx="120" cy="120" r="96" stroke="currentColor" strokeWidth="14" strokeDasharray="24 14" />
-          <circle cx="120" cy="120" r="62" stroke="currentColor" strokeWidth="8" />
-          <path d="M84 88h72l-10 56a26 26 0 0 1-52 0L84 88Z" fill="currentColor" />
-          <path d="M112 168h16v26h-16z" fill="currentColor" />
+          <polygon
+            points="120,20 206,70 206,170 120,220 34,170 34,70"
+            stroke="currentColor"
+            strokeWidth="16"
+            strokeLinejoin="round"
+          />
+          <circle cx="120" cy="120" r="46" stroke="currentColor" strokeWidth="14" />
+          <circle cx="120" cy="120" r="28" stroke="currentColor" strokeWidth="4" strokeDasharray="8 6" />
         </svg>
         <ScrollReveal className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-5">
-            <p className="eyebrow">La empresa</p>
+            <p className="eyebrow">La empresa · Desde 1985</p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
               El metal toma forma en Masaya.
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-steel">
-              Fundición Fuentes fabrica piezas fundidas y atiende los servicios del
-              taller. El catálogo muestra el tipo de trabajo; la cotización se
-              conversa por WhatsApp.
+              Taller de Fundición Fuentes fabrica piezas industriales en{" "}
+              <strong className="font-semibold text-navy">
+                hierro colado, aluminio y bronce
+              </strong>
+              , con mecanizado en tornos, fresadoras y taladros para industrias
+              mineras, metalmecánicas y de movimiento de tierras.
             </p>
+            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-navy">
+              <span className="rounded-full border border-ember/30 bg-ember/10 px-3 py-1 text-ember">
+                Fundado en 1985
+              </span>
+              <span className="rounded-full border border-mist bg-paper px-3 py-1">
+                Hierro colado · Aluminio · Bronce
+              </span>
+              <span className="rounded-full border border-mist bg-paper px-3 py-1">
+                Km 30.8 Masaya–Granada
+              </span>
+            </div>
             <Link
               href="/nosotros"
               className="btn btn-outline mt-6 w-fit"
             >
-              Ver cómo trabaja el taller →
+              Ver historia y trayectoria →
             </Link>
           </div>
           <WorkshopFilm
@@ -87,11 +105,11 @@ export default function Home() {
             title="Elija una categoría"
             description="Cuatro líneas de trabajo. Abra la que se parece a la pieza que necesita."
           />
-          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-12 lg:overflow-visible">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
             {categories.map((category, categoryIndex) => (
               <div
                 key={category.slug}
-                className={`w-[86%] shrink-0 snap-center sm:w-[46%] lg:w-auto ${bentoSpan[categoryIndex] ?? "lg:col-span-6"}`}
+                className={bentoSpan[categoryIndex] ?? "lg:col-span-6"}
               >
                 <CategoryPanel
                   slug={category.slug}
@@ -176,7 +194,7 @@ export default function Home() {
               <div className="flex lg:col-span-5 lg:justify-end">
                 <Link
                   href="/contacto#cotizacion"
-                  className="btn w-full bg-white px-7 py-3.5 text-navy hover:bg-blue-light sm:w-auto"
+                  className="btn w-full bg-ember px-7 py-3.5 text-white shadow-lg hover:bg-[#b03416] sm:w-auto"
                 >
                   Ir a cotizar una pieza →
                 </Link>

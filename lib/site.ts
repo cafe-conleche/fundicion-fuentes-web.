@@ -2,10 +2,15 @@ export const site = {
   name: "Fundición Fuentes",
   shortName: "Fuentes",
   location: "Masaya, Nicaragua",
-  tagline: "Taller de fundición. Piezas y servicios para trabajo industrial.",
+  address: "Kilómetro 30.8 carretera Masaya–Granada, Nicaragua",
+  foundedYear: 1985,
+  founder: "Jorge Fuentes",
+  owner: "Javier Fuentes",
+  tagline:
+    "Taller industrial fundado en 1985. Fundición de hierro colado, aluminio y bronce y mecanizado de piezas.",
   description:
-    "Sitio institucional de Fundición Fuentes, taller de fundición en Masaya, Nicaragua. Catálogo, servicios y contacto por WhatsApp.",
-  demo: true,
+    "Taller de Fundición Fuentes en Masaya, Nicaragua (Km 30.8 carretera Masaya–Granada). Desde 1985 fabricamos piezas industriales en hierro colado, aluminio y bronce, con servicios de mecanizado para minería, metalmecánica y movimiento de tierras.",
+  demo: false,
 } as const;
 
 /**
@@ -201,30 +206,34 @@ export const services = [
   {
     slug: "fundicion-de-metales",
     name: "Fundición de metales",
-    description: "Servicio de fundición del taller. Los metales y procesos exactos se publicarán cuando el cliente los autorice. Esta ficha no lista aleaciones.",
-    imageSrc: "/images/FundicionMetales.png", // <-- Foto de fundición
+    description:
+      "Fabricación de piezas industriales mediante fundición en hierro colado, aluminio y bronce, atendiendo a los sectores minero, metalmecánico y de movimiento de tierras.",
+    imageSrc: "/images/FundicionMetales.png",
   },
   {
     slug: "moldeado-personalizado",
     name: "Moldeado personalizado",
-    description: "Preparación de moldes según el trabajo solicitado. Alcance y condiciones se confirman en cada consulta.",
-    imageSrc: "/images/MoldeadoPerson.png", // <-- Foto de moldeado
+    description:
+      "Preparación de moldes en arena según muestra física, plano o requerimiento específico del cliente.",
+    imageSrc: "/images/MoldeadoPerson.png",
   },
   {
     slug: "maquinado",
     name: "Maquinado",
-    description: "Acabado y ajuste de piezas cuando el trabajo lo requiera. Detalle técnico pendiente de validación.",
+    description:
+      "Servicios de mecanizado, rectificado y ajuste de piezas con tornos, fresadoras y taladros industriales.",
   },
   {
     slug: "mantenimiento",
     name: "Mantenimiento",
-    description: "Apoyo de mantenimiento asociado a piezas y trabajos del taller. Condiciones por confirmar con Fundición Fuentes.",
+    description:
+      "Recuperación, ajuste y apoyo de mantenimiento para componentes y piezas metálicas de maquinaria industrial.",
   },
   {
     slug: "impresion-3d",
     name: "Impresión 3D",
     description:
-      "Nuevo servicio del taller para prototipos, modelos base y piezas en impresión 3D. Materiales y alcances se confirman al cotizar.",
+      "Nuevo servicio del taller para prototipos, modelos base de moldeo y piezas en impresión 3D. Materiales y alcances se confirman al cotizar.",
   },
 ] as const;
 
@@ -246,9 +255,9 @@ export function whatsappHref(message: string) {
   const text = encodeURIComponent(message);
   if (whatsappNumber) {
     const digits = whatsappNumber.replace(/\D/g, "");
-    return `https://wa.me/${digits}?text=${text}`;
+    return `https://api.whatsapp.com/send?phone=${digits}&text=${text}`;
   }
-  return `https://wa.me/?text=${text}`;
+  return `https://api.whatsapp.com/send?text=${text}`;
 }
 
 export function productWhatsappMessage(name: string) {

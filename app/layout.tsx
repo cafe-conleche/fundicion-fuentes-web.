@@ -55,11 +55,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: site.name,
+    name: `Taller de ${site.name}`,
     description: site.description,
     url: origin,
+    foundingDate: String(site.foundedYear),
+    founder: {
+      "@type": "Person",
+      name: site.founder,
+    },
     address: {
       "@type": "PostalAddress",
+      streetAddress: site.address,
       addressLocality: "Masaya",
       addressCountry: "NI",
     },

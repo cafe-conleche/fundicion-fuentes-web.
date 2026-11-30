@@ -73,13 +73,14 @@ export function SiteHeader() {
       >
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           {/* Logo + nombre */}
-          <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" onClick={() => setOpen(false)}>
             <Image
               src="/images/logo-taller.png"
               alt="Fundición Fuentes Logo"
               width={200}
               height={60}
-              className="h-12 w-auto md:h-16 object-contain"
+              style={{ width: "auto" }}
+              className="h-10 shrink-0 object-contain sm:h-12 md:h-16"
               priority
             />
             <span className="leading-tight">

@@ -66,11 +66,10 @@ const slides = [
   },
 ] as const;
 
-const slideDurationMs = 5500;
+const slideDurationMs = 7000;
 
 export function HeroSlider() {
   const [{ index, previous }, setSlide] = useState({ index: 0, previous: 0 });
-  const [motion, setMotion] = useState<"unknown" | "reduce" | "ok">("unknown");
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
@@ -83,24 +82,16 @@ export function HeroSlider() {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setMotion(media.matches ? "reduce" : "ok");
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
-  useEffect(() => {
-    if (motion !== "ok" || paused) return;
-    const timer = window.setTimeout(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
       go(index + 1);
     }, slideDurationMs);
-    return () => window.clearTimeout(timer);
-  }, [go, index, motion, paused]);
+    return () => window.clearInterval(timer);
+  }, [go, index, paused]);
 
   return (
     <section
-      className="hero-slider relative -mt-[4.5rem] h-[78vh] min-h-[44rem] text-white md:h-[min(88vh,760px)] md:min-h-0"
+      className="hero-slider relative -mt-[4.5rem] h-[82svh] min-h-[34rem] max-h-[44rem] text-white md:h-[min(88vh,760px)] md:min-h-0 md:max-h-none"
       role="region"
       aria-roledescription="carrusel"
       aria-label="Presentación de Fundición Fuentes"
@@ -142,13 +133,14 @@ export function HeroSlider() {
               alt={slide.imageAlt}
               fill
               sizes="100vw"
-              className="hero-photo object-cover"
+              className="hero-photo object-cover object-[center_25%] md:object-center"
+              loading="eager"
               priority={slideIndex === 0}
             />
 
             <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
             <div className="hero-copy absolute inset-0 flex items-end">
-              <div className="mx-auto w-full max-w-6xl px-12 pb-24 pt-24 sm:px-14 md:px-16 md:pb-28 md:pt-28">
+              <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-24 sm:px-10 md:px-16 md:pb-28 md:pt-28">
                 <p className="eyebrow text-blue-light">{slide.eyebrow}</p>
                 {active ? (
                   <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
@@ -179,7 +171,7 @@ export function HeroSlider() {
         );
       })}
 
-      {motion === "ok" && !paused ? (
+      {!paused ? (
         <div className="slider-progress" key={index} aria-hidden="true" />
       ) : null}
 
@@ -234,17 +226,15 @@ export function HeroSlider() {
               </button>
             );
           })}
-          {motion === "ok" ? (
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Reanudar presentación" : "Pausar presentación"}
-              aria-pressed={paused}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-navy-darker/55 text-xs text-white backdrop-blur-md transition hover:bg-navy/80"
-            >
-              {paused ? "▶" : "❚❚"}
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? "Reanudar presentación" : "Pausar presentación"}
+            aria-pressed={paused}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-navy-darker/55 text-xs text-white backdrop-blur-md transition hover:bg-navy/80"
+          >
+            {paused ? "▶" : "❚❚"}
+          </button>
         </div>
 
         <a

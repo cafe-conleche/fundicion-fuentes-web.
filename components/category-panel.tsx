@@ -51,7 +51,8 @@ export function CategoryPanel({
       />
 
       <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-        <p className="eyebrow text-[0.6rem] text-blue-light/80">
+        <div className="h-0.5 w-8 rounded-full bg-ember transition-all duration-300 group-hover:w-14" aria-hidden="true" />
+        <p className="mt-2.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-blue-light">
           Categoría
         </p>
         <h3 className="mt-1 font-display text-xl font-semibold sm:text-2xl">{name}</h3>

@@ -79,7 +79,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
         >
           <Link
             href={`/productos/${product.slug}`}
-            className="transition-colors hover:text-blue"
+            className="transition-colors hover:text-ember"
           >
             {product.name}
           </Link>

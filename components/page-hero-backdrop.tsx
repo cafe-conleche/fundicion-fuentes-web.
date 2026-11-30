@@ -10,7 +10,7 @@ export function PageHeroBackdrop({ showVideo = true }: PageHeroBackdropProps) {
       {/* Difuminado atmosférico de fragua y acero */}
       <div className="absolute -top-28 -right-20 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.32)_0%,rgba(37,99,235,0.12)_45%,transparent_72%)] blur-3xl" />
       {showVideo ? (
-        <div className="absolute right-8 bottom-[-7rem] h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(238,28,36,0.22)_0%,rgba(245,158,11,0.08)_45%,transparent_72%)] blur-3xl" />
+        <div className="absolute right-8 bottom-[-7rem] h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(200,62,29,0.24)_0%,rgba(234,88,12,0.1)_45%,transparent_72%)] blur-3xl" />
       ) : null}
 
       {/* Haz diagonal sutil de brillo metálico */}

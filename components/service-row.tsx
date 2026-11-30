@@ -44,8 +44,8 @@ export function ServiceRow({
 
       {/* Texto editorial abierto con línea lateral */}
       <div className="flex flex-col justify-center lg:col-span-7">
-        <div className="border-l-2 border-blue pl-4">
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-blue">
+        <div className="border-l-2 border-ember pl-4">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-ember">
             Servicio del taller
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold text-navy sm:text-3xl">

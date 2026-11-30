@@ -1,61 +1,93 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { quoteEmail, whatsappHref } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
 
-function buildQuoteMessage(data: FormData): {
-  name: string;
-  message: string;
-} {
-  const name = String(data.get("nombre") ?? "").trim().slice(0, 100);
-  const phone = String(data.get("telefono") ?? "").trim().slice(0, 30);
-  const email = String(data.get("correo") ?? "").trim().slice(0, 120);
-  const piece = String(data.get("pieza") ?? "").trim().slice(0, 140);
-  const detail = String(data.get("detalle") ?? "").trim().slice(0, 1500);
+function buildQuoteData(data: FormData) {
+  const nombre = String(data.get("nombre") ?? "").trim().slice(0, 100);
+  const telefono = String(data.get("telefono") ?? "").trim().slice(0, 30);
+  const correo = String(data.get("correo") ?? "").trim().slice(0, 120);
+  const pieza = String(data.get("pieza") ?? "").trim().slice(0, 140);
+  const detalle = String(data.get("detalle") ?? "").trim().slice(0, 1500);
+  const website = String(data.get("website") ?? "").trim();
 
   const message = [
     "Hola, deseo cotizar una pieza con Fundición Fuentes.",
-    `Nombre: ${name}`,
-    `Teléfono: ${phone}`,
-    `Correo: ${email}`,
-    `Pieza o trabajo: ${piece}`,
-    `Detalle: ${detail}`,
+    `Nombre: ${nombre}`,
+    `Teléfono: ${telefono}`,
+    `Correo: ${correo}`,
+    `Pieza o trabajo: ${pieza}`,
+    `Detalle: ${detalle}`,
   ].join("\n");
 
-  return { name, message };
+  return { nombre, telefono, correo, pieza, detalle, website, message };
 }
 
 export function QuoteForm() {
   const formRef = useRef<HTMLFormElement>(null);
-  const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  function readValidatedForm(): { name: string; message: string } | null {
+  function readValidatedForm() {
     const form = formRef.current;
     if (!form) return null;
     if (!form.reportValidity()) return null;
 
-    const { name, message } = buildQuoteMessage(new FormData(form));
-    if (!name) {
+    const payload = buildQuoteData(new FormData(form));
+    if (!payload.nombre) {
       setError("Complete los campos requeridos antes de enviar.");
       return null;
     }
     setError(null);
-    return { name, message };
+    return payload;
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const payload = readValidatedForm();
     if (!payload) return;
 
-    const subject = encodeURIComponent(`Cotización · ${payload.name}`);
-    const body = encodeURIComponent(payload.message);
-    const href = quoteEmail
-      ? `mailto:${quoteEmail}?subject=${subject}&body=${body}`
-      : `mailto:?subject=${subject}&body=${body}`;
-    window.location.href = href;
-    setSent(true);
+    setSubmitting(true);
+    setStatusMessage(null);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: payload.nombre,
+          telefono: payload.telefono,
+          correo: payload.correo,
+          pieza: payload.pieza,
+          detalle: payload.detalle,
+          website: payload.website,
+        }),
+      });
+
+      const result = (await res.json()) as {
+        ok?: boolean;
+        mode?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !result.ok) {
+        setError(result.error || "No se pudo enviar la solicitud.");
+        return;
+      }
+
+      formRef.current?.reset();
+      setStatusMessage(
+        result.mode === "sent"
+          ? "Cotización enviada directamente al taller. Nos pondremos en contacto pronto."
+          : "Solicitud recibida en modo prueba (sin RESEND_API_KEY configurada; revisa la consola del servidor).",
+      );
+    } catch {
+      setError("Error de conexión al enviar. Intente nuevamente o use WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function onWhatsappSubmit() {
@@ -66,6 +98,16 @@ export function QuoteForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="mt-6 space-y-4">
+      {/* Campo oculto anti-bots */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
+
       <label className="block text-sm font-semibold text-navy">
         Nombre
         <input
@@ -130,8 +172,12 @@ export function QuoteForm() {
       ) : null}
 
       <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-        <button type="submit" className="btn btn-primary flex-1">
-          Enviar por correo
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn btn-primary flex-1 disabled:opacity-60"
+        >
+          {submitting ? "Enviando..." : "Enviar cotización"}
         </button>
         <button
           type="button"
@@ -142,11 +188,12 @@ export function QuoteForm() {
         </button>
       </div>
 
-      {sent ? (
-        <p className="text-sm leading-6 text-steel" role="status">
-          {quoteEmail
-            ? "Se abrió su correo con el mensaje dirigido al taller. Envíelo desde allí. El sitio no guarda la cotización."
-            : "Se abrió su correo con el mensaje listo. El correo oficial del taller está pendiente: elija el destinatario al enviar, o use el botón de WhatsApp."}
+      {statusMessage ? (
+        <p
+          className="rounded-lg border border-whatsapp/30 bg-whatsapp/10 px-4 py-3 text-sm font-medium text-navy"
+          role="status"
+        >
+          {statusMessage}
         </p>
       ) : null}
     </form>

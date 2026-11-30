@@ -38,14 +38,14 @@ export default function ProductosPage() {
       {/* Índice rápido de categorías */}
       <section className="sticky top-[4.5rem] z-30 border-y border-mist/80 bg-[#eef3fa]/95 backdrop-blur-md">
         <nav
-          className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2.5 px-4 py-5 sm:px-6"
+          className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-3.5 sm:gap-2.5 sm:px-6 sm:py-4"
           aria-label="Categorías del catálogo"
         >
           {categories.map((category) => (
             <a
               key={category.slug}
               href={`#${category.slug}`}
-              className="rounded-full border border-mist bg-white px-4 py-2 text-sm font-semibold text-navy shadow-xs transition-all hover:border-navy hover:bg-navy hover:text-white"
+              className="rounded-full border border-mist bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-xs transition-all hover:border-ember hover:bg-ember hover:text-white sm:px-4 sm:py-2 sm:text-sm"
             >
               {category.name}
             </a>
